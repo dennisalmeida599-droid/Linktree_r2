@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dennis Almeida</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+        img {
+            width: 120px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+        h1 {
+            margin: 10px 0;
+        }
+        p {
+            color: #cbd5f5;
+        }
+        .btn {
+            display: block;
+            background: #38bdf8;
+            color: black;
+            padding: 12px;
+            margin: 10px auto;
+            width: 250px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .btn:hover {
+            background: #0ea5e9;
+        }
+    </style>
+</head>
+<body>
+
+    <img src="{{ url_for('static', filename='foto.jpg') }}">
+    <h1>{{ dados.nome }}</h1>
+    <p>{{ dados.descricao }}</p>
+
+    <h3>Habilidades</h3>
+    <p>
+        {% for h in dados.habilidades %}
+            {{ h }}{% if not loop.last %} • {% endif %}
+        {% endfor %}
+    </p>
+
+    <h3>Links</h3>
+
+    <a class="btn" href="{{ dados.links.linkedin }}">LinkedIn</a>
+    <a class="btn" href="{{ dados.links.github }}">GitHub</a>
+    <a class="btn" href="{{ dados.links.whatsapp }}">WhatsApp</a>
+
+</body>
+</html>
